@@ -1,25 +1,36 @@
-import { Controller, Get, Post, Put, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body } from '@nestjs/common';
 
 @Controller('clientes')
 export class ClientesController {
 
-    @Get()
-    findAll(){
-        return "Obtener todas las categorias";
-    }
+  @Get()
+  findAll(){
+    return "Obtener todos los clientes";
+  }
 
-    @Post()
-    create(){
-        return "Crear categoria";
-    }
+  @Post()
+  create(@Body() data:any){
+    return {
+      mensaje: "Cliente creado",
+      datos: data
+    };
+  }
 
-    @Put(':id')
-    update(){
-        return "Actualizar categoria";
-    }
+  @Put(':id')
+  update(@Param('id') id:string, @Body() data:any){
+    return {
+      mensaje: "Cliente actualizado",
+      id: id,
+      datos: data
+    };
+  }
 
-    @Delete(':id')
-    remove(){
-        return "Eliminar categoria";
-    }
+  @Delete(':id')
+  remove(@Param('id') id:string){
+    return {
+      mensaje: "Cliente eliminado",
+      id: id
+    };
+  }
+
 }
